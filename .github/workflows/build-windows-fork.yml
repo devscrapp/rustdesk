@@ -1,0 +1,17 @@
+# [fork devscrapp] Manual build of the Windows client only, with the
+# self-hosted server hardcoded from repository secrets
+# (RENDEZVOUS_SERVER, RS_PUB_KEY). See flutter-build.yml.
+name: Build Windows client (fork)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "fork-windows"
+      publish-update-metadata: false
+      windows-only: true
