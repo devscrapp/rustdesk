@@ -8,6 +8,11 @@ on:
 
 jobs:
   build-windows:
+    # The called workflow declares `contents: write` on some jobs (skipped
+    # here); a fork's default token is read-only, so grant it explicitly or
+    # the run fails at startup.
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
